@@ -4,7 +4,7 @@
 
 sync:
   # The Scryway commit this page was last checked against.
-  commit: 4d3cbc9ea05cb1ec6a3fd803a8d5b40f99e9a31a
+  commit: 56afadd88b7f6db7ee8e87a69e49898ac8841c12
   checked: 2026-12-22
 
 facts:
@@ -90,5 +90,3 @@ milestones:
     done: true
   - name: Agent access over MCP
     done: true
-  - name: Polish
-    done: false
