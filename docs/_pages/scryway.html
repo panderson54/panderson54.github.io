@@ -1,0 +1,235 @@
+---
+layout: none
+permalink: /scryway/
+---
+{%- assign s = site.data.scryway -%}
+{%- assign sample = site.data.scryway_sample -%}
+{%- assign map = site.data.scryway_map -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scryway: Weather and Road Briefings for Road Trips</title>
+  <meta name="description" content="A pilot-style briefing for road trips. Scryway checks the forecast, alerts, road cameras, closures and traveler reports for the hour you'll reach each stretch of your drive.">
+  <meta property="og:title" content="Scryway: know the road before you drive it">
+  <meta property="og:description" content="A pilot-style weather and road briefing for every day of a road trip.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.url }}/scryway/">
+  <meta name="theme-color" content="#2f6fdf">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/scryway_logo.svg">
+  <link rel="stylesheet" href="/assets/css/scryway.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Site">
+  <a href="/projects/" class="nav-back">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    <span>pmanderson.dev</span>
+  </a>
+  <span class="nav-wordmark"><img src="/assets/images/scryway_logo.svg" alt="" width="24" height="24">Scryway</span>
+  <a href="#brief" class="nav-link">Sample brief</a>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="hero-text">
+    <h1>Know the road before you drive it</h1>
+    <p class="hero-sub">Pilots get a weather briefing before every flight. Scryway gives you one for a road trip: what the sky and the pavement will be doing on each stretch, at the hour you'll be there.</p>
+    <div class="hero-ctas">
+      <a href="#brief" class="btn-primary">See a sample brief</a>
+      <a href="#planning" class="btn-ghost">How it works</a>
+    </div>
+  </div>
+  <div class="hero-road" data-driving></div>
+</header>
+
+
+<section id="brief" class="brief-section">
+  <div class="inner">
+    <h2>One trip, briefed day by day</h2>
+    <p class="lead">Every source is checked along the route, then each stretch and each day gets a rating with its reasons. A real brief takes {{ s.facts.brief_minutes }}. This one is a made-up example.</p>
+
+    <div class="brief-app" data-brief>
+      <div class="brief-map">
+        <svg viewBox="0 0 {{ map.width }} {{ map.height }}" role="img" aria-label="Map of the sample trip from Seattle through Missoula and Sheridan to Denver">
+          <path class="map-land" d="{{ map.land }}"/>
+          <path class="map-borders" d="{{ map.borders }}"/>
+          {% for l in map.labels %}<text class="map-state" x="{{ l.x }}" y="{{ l.y }}">{{ l.text }}</text>{% endfor %}
+          {% for day in map.days %}{% assign d = forloop.index0 %}
+          <g class="route-day route-day-{{ forloop.index }}">
+            {% for path in day.stretches %}<path class="route-casing" d="{{ path }}"/>{% endfor %}
+            {% for path in day.stretches %}{% assign i = forloop.index0 %}<path class="route-line level-{{ sample.days[d].stretches[i].level }}" d="{{ path }}"/>{% endfor %}
+          </g>
+          {% endfor %}
+          {% for pin in map.pins %}
+          <g class="map-pin{% unless forloop.first or forloop.last %} map-pin-{{ forloop.index0 }}{% endunless %}" transform="translate({{ pin.x }} {{ pin.y }})">
+            <circle r="9"/>
+            <text class="map-pin-glyph" y="3.6">{% if forloop.first %}S{% elsif forloop.last %}E{% else %}{{ forloop.index0 }}{% endif %}</text>
+            <text class="map-place" x="14" y="{% if forloop.last %}5{% else %}-8{% endif %}">{{ pin.name }}</text>
+          </g>
+          {% endfor %}
+        </svg>
+        <p class="map-key" aria-hidden="true">{% for l in s.levels %}<span class="level-{{ l.level }}"><i class="level-dot"></i>{{ l.label }}</span>{% endfor %}</p>
+      </div>
+
+      <div class="brief-panel">
+        <div class="brief-head">
+          <h3>Briefing</h3>
+          <button type="button" class="link-button" data-replay>Run it again</button>
+        </div>
+        <p class="muted small">{{ sample.route }} · sample data</p>
+
+        <div data-progress class="brief-progress" hidden>
+          <div class="driving" data-driving></div>
+          <ul>
+            {% for step in sample.steps %}<li class="step step-pending"><span class="step-icon" aria-hidden="true">○</span><span>{{ step }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div data-result>
+          <div class="day-tabs" role="tablist" aria-label="Driving days">
+            {% for day in sample.days %}<button type="button" role="tab" id="day-tab-{{ forloop.index }}" aria-controls="day-{{ forloop.index }}" class="level-{{ day.level }}"><i class="level-dot"></i>Day {{ forloop.index }}</button>
+            {% endfor %}
+          </div>
+          {% for day in sample.days %}
+          <div role="tabpanel" id="day-{{ forloop.index }}" aria-labelledby="day-tab-{{ forloop.index }}" class="day">
+            <div class="status-banner level-{{ day.level }}">
+              <span class="status-label">{{ day.level | capitalize }}</span>
+              <p>{{ day.headline }}</p>
+            </div>
+            <p class="day-route"><strong>{{ day.from }} → {{ day.to }}</strong> <span class="tag">{{ day.tier }}</span></p>
+            <p class="muted small">{{ day.facts }}</p>
+            {% if day.watch.size > 0 %}
+            <h4>What to watch</h4>
+            <ul class="findings">
+              {% for f in day.watch %}<li class="level-{{ f.level }}"><span class="finding-kind">{{ f.kind }}</span><span>{{ f.text }}</span></li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+            <h4>Along the way</h4>
+            <ol class="segments">
+              {% for seg in day.stretches %}<li class="level-{{ seg.level }}">
+                <span class="segment-head"><i class="level-dot"></i><strong>{{ seg.name }}</strong><span class="muted small">{{ seg.time }}</span></span>
+                <span class="segment-note">{{ seg.note }}</span>
+              </li>
+              {% endfor %}
+            </ol>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="planning" class="alt">
+  <div class="inner planning">
+    <div>
+      <h2>Start with a drive you'd actually want to do</h2>
+      <p class="lead">Give it a start, a destination and how long you're willing to drive in a day. Scryway splits the route, evens out the days and finds a town with lodging near the end of each one.</p>
+      <dl class="points">
+        <dt>Pick the roads you want</dt>
+        <dd>Route through towns you choose. Seattle to Denver by way of Billings stays on I-90 and I-25 and off I-80.</dd>
+        <dt>Move the stops</dt>
+        <dd>Drag an overnight stop and it snaps to the nearest town with lodging. Each day is routed at its own departure time, in its own time zone.</dd>
+        <dt>Send it to someone</dt>
+        <dd>A share link carries the whole trip inside the link. Trips are saved in your browser, and there's no database.</dd>
+      </dl>
+    </div>
+    <figure class="split" aria-label="A 17-hour drive split two ways at an {{ s.facts.daily_limit_example }}-hour daily limit">
+      <figcaption>17 hours of driving, {{ s.facts.daily_limit_example }}-hour limit</figcaption>
+      <p>Filling each day to the limit</p>
+      <div class="split-row plain" style="grid-template-columns: 8fr 8fr 1fr"><span>8 h</span><span>8 h</span><span>1</span></div>
+      <p>How Scryway splits it</p>
+      <div class="split-row" style="grid-template-columns: 1fr 1fr 1fr"><span>5 h 40</span><span>5 h 40</span><span>5 h 40</span></div>
+    </figure>
+  </div>
+</section>
+
+
+<section id="sources">
+  <div class="inner">
+    <h2>What gets checked, and when it's worth checking</h2>
+    <p class="lead">A road camera tells you nothing about next Thursday, so the brief changes with how far out you are. Run it again the day before for the full version. It covers {{ s.facts.area }}.</p>
+    <div class="table-wrap">
+    <table class="sources">
+      <thead><tr><th scope="col">Source</th><th scope="col">What it adds</th><th scope="col">Within 36 hours</th><th scope="col">Within 7 days</th><th scope="col">Later</th></tr></thead>
+      <tbody>
+        {% for src in s.sources %}<tr>
+          <th scope="row">{{ src.name }}<span class="muted small">{{ src.from }}</span></th>
+          <td class="what">{{ src.what }}</td>
+          {% assign tiers = "full,outlook,later" | split: "," %}{% assign tier_names = "Within 36 hours,Within 7 days,Later" | split: "," %}{% for t in tiers %}<td class="tier tier-{{ src[t] }}" data-label="{{ tier_names[forloop.index0] }}">{% case src[t] %}{% when "yes" %}Yes{% when "outlook" %}Day and night outlook{% else %}No{% endcase %}</td>{% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <p class="muted small camera-note">Camera pictures and readings: {{ s.cameras.pictures | join: ", " }}. {{ s.cameras.links_only | join: ", " }} link to the state's own camera page.</p>
+  </div>
+</section>
+
+
+<section id="ratings" class="alt">
+  <div class="inner">
+    <h2>Ratings with their reasons attached</h2>
+    <div class="levels">
+      {% for l in s.levels %}<div class="level-card level-{{ l.level }}"><h3>{{ l.label }}</h3><p>{{ l.what }}</p></div>
+      {% endfor %}
+    </div>
+    <ul class="rules">
+      <li><strong>Every web report links to its source.</strong> One without a link is dropped.</li>
+      <li><strong>Social posts are marked unverified.</strong> On their own they can raise a stretch to Caution and no further.</li>
+      <li><strong>Current conditions count only when they're close.</strong> An airport report or camera picture affects the rating for stretches you'll reach within six hours.</li>
+      <li><strong>Gaps are shown.</strong> If a source fails, you still get the brief, and it says what couldn't be checked.</li>
+    </ul>
+  </div>
+</section>
+
+
+<section id="agents">
+  <div class="inner agents">
+    <div>
+      <h2>Your agent can ask for one too</h2>
+      <p class="lead">Scryway has an MCP server. Tell an agent about the trip in your own words; it plans the days, runs the brief and gets structured results back to talk you through.</p>
+      <dl class="tools">
+        {% for t in s.agent_tools %}<dt><code>{{ t.name }}</code></dt><dd>{{ t.what }}</dd>
+        {% endfor %}
+      </dl>
+    </div>
+    <div class="chat" role="img" aria-label="Example conversation: a person asks an agent to check a drive from Seattle to Denver, the agent plans and briefs the trip with Scryway and reports high wind on day two">
+      <p class="chat-me">We're driving Seattle to Denver tomorrow, staying on I-90. Eight hours a day, tops. Anything to worry about?</p>
+      <p class="chat-tool"><code>plan_trip</code> 3 days: Missoula, Sheridan, Denver</p>
+      <p class="chat-tool"><code>run_briefing</code> 1 min 20 s: 9 of 21 steps done</p>
+      <p class="chat-tool"><code>run_briefing</code> Brief finished.</p>
+      <p class="chat-agent">Day 2 is the one to watch. There's a High Wind Warning between Livingston and Big Timber, with gusts to 65 mph around the time you'd pass. Day 1 has light snow on two passes, and day 3 looks clear.</p>
+      <p class="chat-label">Example conversation</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="status" class="alt status">
+  <div class="inner">
+    <h2>Where it stands</h2>
+    <p class="lead">Scryway is a personal project, and it's invite-only: every brief spends real API credit, so sign-in is limited to a short list.</p>
+    <ul class="milestones">
+      {% for m in s.milestones %}<li class="{% if m.done %}done{% else %}next{% endif %}"><span aria-hidden="true">{% if m.done %}✓{% else %}●{% endif %}</span>{{ m.name }}{% unless m.done %} <span class="muted small">in progress</span>{% endunless %}</li>
+      {% endfor %}
+    </ul>
+    <p class="more">More things I've built: <a href="/homebase/">Homebase</a>, <a href="/ledger/">Ledger</a> and <a href="/projects/">the rest</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Scryway is a planning aid. Check official sources before you drive. · Page last checked against the app {{ s.sync.checked | date: "%B %-d, %Y" }} · <a href="/">pmanderson.dev</a></p>
+</footer>
+
+<script src="/assets/js/scryway.js" defer></script>
+</body>
+</html>

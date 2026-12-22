@@ -1,0 +1,94 @@
+# What the Scryway page (/scryway/) says about the product. The page's HTML loops over this file,
+# so most updates are edits here. Kept in step with the Scryway repo by the sync job described in
+# automation/scryway-sync.md. This repo is public: product facts only, no keys, addresses or internals.
+
+sync:
+  # The Scryway commit this page was last checked against.
+  commit: 4d3cbc9ea05cb1ec6a3fd803a8d5b40f99e9a31a
+  checked: 2026-12-22
+
+facts:
+  brief_minutes: one to three minutes
+  area: the lower 48 states
+  daily_limit_example: 8
+
+# tiers: "yes", "outlook" (a coarser version) or "no", for days starting
+# within 36 hours / within 7 days / later than that.
+sources:
+  - name: Forecasts
+    from: National Weather Service
+    what: The hourly forecast at points along the route, for the hour you pass each one.
+    full: "yes"
+    outlook: outlook
+    later: "no"
+  - name: Weather alerts
+    from: National Weather Service
+    what: Winter storm, high wind, fog and other alerts for the zones you cross while they're in effect.
+    full: "yes"
+    outlook: "yes"
+    later: "no"
+  - name: Airport weather
+    from: aviationweather.gov
+    what: METARs and TAFs from airports within 25 miles, decoded into plain language.
+    full: "yes"
+    outlook: "no"
+    later: "no"
+  - name: Road cameras
+    from: State DOTs
+    what: Pictures along the route, passes and summits first. Claude reads each one for road surface and visibility.
+    full: "yes"
+    outlook: "no"
+    later: "no"
+  - name: Web research
+    from: DOT and 511 sites, news, social posts
+    what: Claude searches for closures, chain laws, incidents and traveler reports on your highways.
+    full: "yes"
+    outlook: "yes"
+    later: "no"
+  - name: Work zones
+    from: State work zone feeds
+    what: Lane closures and full closures that run along your route while you're on it.
+    full: "yes"
+    outlook: "yes"
+    later: "yes"
+
+levels:
+  - level: normal
+    label: Normal
+    what: Nothing significant found.
+  - level: caution
+    label: Caution
+    what: Advisories, forecast snow, ice or fog, lane closures, gusts of 40 mph or more, or traffic adding 20 minutes or more.
+  - level: hazardous
+    label: Hazardous
+    what: Warnings for blizzards, winter storms or high wind, a closed road, or freezing rain, heavy snow or visibility under a mile reported now.
+
+cameras:
+  pictures: [Washington, Oregon, Idaho, Utah]
+  links_only: [Montana, Colorado, Wyoming]
+
+agent_tools:
+  - name: plan_trip
+    what: Place names and dates in, a routed trip with overnight stops out.
+  - name: run_briefing
+    what: Briefs the trip and waits, reporting progress as it goes.
+  - name: start_briefing
+    what: Starts a brief and returns at once.
+  - name: get_briefing
+    what: Checks on a brief, or picks up a finished one.
+
+milestones:
+  - name: Sign-in and hosting
+    done: true
+  - name: Trip planner
+    done: true
+  - name: Weather and road briefing
+    done: true
+  - name: Web research
+    done: true
+  - name: Road cameras
+    done: true
+  - name: Agent access over MCP
+    done: true
+  - name: Polish
+    done: false
