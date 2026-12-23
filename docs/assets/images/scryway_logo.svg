@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Scryway">
+  <circle cx="32" cy="32" r="30" fill="#2f6fdf"/>
+  <path d="M26 58 L30 6 H34 L38 58 Z" fill="#1d4fa8"/>
+  <path d="M31.2 12 h1.6 v6 h-1.6z M31 26 h2 v7 h-2z M30.7 41 h2.6 v8 h-2.6z" fill="#fff"/>
+  <circle cx="46" cy="20" r="7" fill="#ffd25a"/>
+</svg>

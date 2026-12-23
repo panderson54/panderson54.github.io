@@ -1,0 +1,56 @@
+# The made-up trip shown on /scryway/. It is an illustration and the page labels it that way: keep
+# places, distances and drive times realistic, follow the rating rules in scryway.yml, and don't
+# name real incidents or quote real people. Each day's stretches match scryway_map.json in order.
+route: Seattle to Denver
+days:
+  - from: Seattle, WA
+    to: Missoula, MT
+    level: caution
+    tier: Full brief
+    facts: Leave 7:30 AM PST · arrive about 3:45 PM MST · 7 h 15 min · 475 mi
+    headline: Snow likely over Snoqualmie Pass around 8:30 AM; slush on the road at Lookout Pass
+    watch:
+      - {level: caution, kind: Forecast, text: "Snow likely over Snoqualmie Pass around 8:30 AM, 1 to 2 inches"}
+      - {level: caution, kind: Camera, text: "Lookout Pass: slush between the wheel tracks, visibility good"}
+      - {level: caution, kind: "Traveler post, unverified", text: "Slow going behind plows east of the pass"}
+    stretches:
+      - {level: caution, name: Seattle → Ellensburg, time: "7:30–9:10 AM", note: "Snow, 29°F at the summit, wind W 10 mph"}
+      - {level: normal, name: Ellensburg → Ritzville, time: "9:10–10:50 AM", note: "Cloudy, 34°F, wind NW 15 mph"}
+      - {level: normal, name: Ritzville → Spokane, time: "10:50–11:50 AM", note: "Cloudy, 33°F"}
+      - {level: caution, name: Spokane → Lookout Pass, time: "11:50 AM–1:10 PM", note: "Light snow above 3,500 ft, 27°F"}
+      - {level: normal, name: Lookout Pass → Missoula, time: "2:10–3:45 PM", note: "Mostly cloudy, 31°F. Clocks go ahead an hour."}
+  - from: Missoula, MT
+    to: Sheridan, WY
+    level: hazardous
+    tier: Outlook
+    facts: Leave 8:00 AM MST · arrive about 3:05 PM MST · 7 h 5 min · 475 mi
+    headline: High Wind Warning from Livingston to Big Timber; one lane closed near Hardin
+    watch:
+      - {level: hazardous, kind: NWS alert, text: "High Wind Warning, Livingston to Big Timber, gusts to 65 mph"}
+      - {level: caution, kind: Road work, text: "Right lane closed on I-90 E near Hardin"}
+    stretches:
+      - {level: normal, name: Missoula → Butte, time: "8:00–9:45 AM", note: "Partly sunny, high near 30°F"}
+      - {level: normal, name: Butte → Bozeman, time: "9:45–11:05 AM", note: "Breezy, high near 33°F"}
+      - {level: hazardous, name: Bozeman → Columbus, time: "11:05 AM–12:35 PM", note: "Windy, SW 35 to 45 mph with gusts to 65"}
+      - {level: caution, name: Columbus → Hardin, time: "12:35–1:50 PM", note: "Mostly sunny and breezy; lane closure"}
+      - {level: normal, name: Hardin → Sheridan, time: "1:50–3:05 PM", note: "Mostly sunny, high near 38°F"}
+  - from: Sheridan, WY
+    to: Denver, CO
+    level: normal
+    tier: Outlook
+    facts: Leave 8:00 AM MST · arrive about 2:15 PM MST · 6 h 15 min · 430 mi
+    headline: No significant weather or road problems found along this day’s route.
+    watch: []
+    stretches:
+      - {level: normal, name: Sheridan → Kaycee, time: "8:00–9:10 AM", note: "Sunny, high near 36°F"}
+      - {level: normal, name: Kaycee → Douglas, time: "9:10–10:45 AM", note: "Sunny, wind W 15 mph"}
+      - {level: normal, name: Douglas → Cheyenne, time: "10:45 AM–12:35 PM", note: "Mostly sunny, wind W 20 mph"}
+      - {level: normal, name: Cheyenne → Denver, time: "12:35–2:15 PM", note: "Sunny, high near 45°F"}
+steps:
+  - Route and traffic
+  - Forecasts along the route
+  - Weather alerts
+  - Airport weather (METAR/TAF)
+  - Work zones and closures
+  - Road cameras
+  - DOT, 511 and traveler reports (web research)
